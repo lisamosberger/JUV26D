@@ -44,7 +44,7 @@ from author
          join book on book_author.book_id = book.id
 where book.title = 'Test';
 
--- Above query step by step with select, no joins
+-- Above query step by step with select, no join
 select *
 from book
 where book.title = 'Test';
