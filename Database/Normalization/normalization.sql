@@ -27,7 +27,7 @@ create table if not exists student_kurs (
     primary key (student_id, kurs_id),
     foreign key (student_id) references student(student_id),
     foreign key (kurs_id) references kurs(kurs_id)
-)
+);
 
 insert into student (first_name, last_name)
 values ('Fred','Larsson'),
@@ -57,3 +57,6 @@ values (1,1),(1,3), (1,4),
 select s.first_name, s.last_name, k.kurs_name from student s
 join student_kurs sk on s.student_id = sk.student_id
 join kurs k on sk.kurs_id = k.kurs_id where last_name = 'Larsson';
+
+select t.first_name, t.last_name, k.kurs_name from teacher t
+join kurs k on t.teacher_id = k.teacher_id where last_name = 'Musterman';
