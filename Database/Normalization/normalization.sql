@@ -60,3 +60,25 @@ join kurs k on sk.kurs_id = k.kurs_id where last_name = 'Larsson';
 
 select t.first_name, t.last_name, k.kurs_name from teacher t
 join kurs k on t.teacher_id = k.teacher_id where last_name = 'Musterman';
+
+-- Anomalies when not properly normalized
+create table if not exists student_course (
+    studentId int,
+    name varchar(50),
+    course varchar(50)
+);
+
+insert into student_course (studentId, name, course) value (1, 'Anna', 'Database');
+insert into student_course (studentId, name, course) value (1, 'Anna', 'Java');
+
+-- Anomaly update, multiple rows need to be updated but we might miss some
+update student_course
+set name = 'Anna Svensson'
+where studentId = 1;
+
+-- Insert anomaly no course name saved with the students
+insert into student_course (studentId, name)
+value (2, 'Tom');
+
+-- one more anomaly, which one is there?
+
