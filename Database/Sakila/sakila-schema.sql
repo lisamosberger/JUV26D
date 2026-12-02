@@ -263,7 +263,7 @@ CREATE TABLE language (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 
 --
--- Table structure for table `payment`
+-- Table structure for table `payment.sql`
 --
 
 CREATE TABLE payment (
