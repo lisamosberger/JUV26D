@@ -1,6 +1,7 @@
 show databases;
 create database if not exists bookstore;
 use bookstore;
+drop table company;
 create table company
 (
     id         int primary key auto_increment,
@@ -8,7 +9,6 @@ create table company
     created_at datetime default now()
 );
 show tables;
-drop table company;
 start transaction;
 insert into company(name)
     value ('Test');
@@ -19,7 +19,7 @@ select *
 from company
 where name is null;
 
-create table author
+create table if not exists author
 (
     id         int primary key auto_increment,
     first_name varchar(255),
@@ -31,7 +31,7 @@ values ('Kalle', 'Anka', '2001-01-01'),
        ('Stina', 'Gyllenkrok', '1960-12-11');
 select *
 from author;
-create table book
+create table if not exists book
 (
     id           int primary key auto_increment,
     isbn         varchar(13) unique,

@@ -1,6 +1,6 @@
 use bookstore;
-drop table book;
-drop table author;
+drop table if exists book;
+drop table if exists author;
 create table author
 (
     id         int primary key auto_increment,

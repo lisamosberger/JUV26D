@@ -1,5 +1,5 @@
 use sakila;
-CREATE TABLE spending
+CREATE TABLE if not exists spending
 (
     customer_id smallint unsigned,
     summary     decimal(5, 2),
